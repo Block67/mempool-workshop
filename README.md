@@ -1,6 +1,6 @@
 # BitDev Mempool Workshop
 
-A high-fidelity, neo-brutalist Bitcoin research dashboard and API laboratory. This project is designed for BitDev students to explore the Bitcoin protocol through real-time data visualization and interactive analysis tools.
+A high-fidelity, neo-brutalist Bitcoin research dashboard and API laboratory. Ce projet a pour objectif la maîtrise de la plateforme mempool.space et la prise en main complète de son API. Il est conçu pour les étudiants BitDev afin d'explorer le protocole Bitcoin à travers des visualisations de données en temps réel et des outils d'analyse interactive.
 
 ![Bitcoin Banner](https://mempool.space/img/mempool-space-social-share.png)
 
