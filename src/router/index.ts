@@ -4,7 +4,7 @@ import ExplorerView from '../views/ExplorerView.vue';
 import TransactionView from '../views/TransactionView.vue';
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',

@@ -4,5 +4,6 @@ import vue from '@vitejs/plugin-vue'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
-  // Retrait du chemin de base pour simplifier le dev local
+  // Utilise le nom du dépôt pour la production, racine pour le dev local
+  base: process.env.NODE_ENV === 'production' ? '/mempool-workshop/' : '/',
 })
