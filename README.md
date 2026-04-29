@@ -1,61 +1,80 @@
-# BitDev × Mempool API Workshop
+# BitDev Mempool Workshop
 
-Une interface moderne et pédagogique pour explorer la puissance de l'API [mempool.space](https://mempool.space). Ce projet a été conçu pour les étudiants de **BitDev** afin d'apprendre à consommer des données on-chain et à les visualiser de manière interactive.
+A high-fidelity, neo-brutalist Bitcoin research dashboard and API laboratory. This project is designed for BitDev students to explore the Bitcoin protocol through real-time data visualization and interactive analysis tools.
 
-## Fonctionnalités
+![Bitcoin Banner](https://mempool.space/img/mempool-space-social-share.png)
 
-- **Multi-Réseau** : Basculez instantanément entre **Mainnet** et **Signet**.
-- **Visualiseur de Résultats** : Transformez les réponses JSON complexes en cartes visuelles lisibles.
-- **Graphe de Transaction Interactif** : Visualisation dynamique des entrées (Inputs) et sorties (Outputs) via **D3.js**.
-- **Recherche Globale** : Recherchez par adresse, TXID, hash de bloc ou hauteur.
-- **Design Neo-Brutaliste** : Une interface à fort contraste, moderne et réactive.
-- **Entièrement Typé** : Développé en **TypeScript** pour une robustesse maximale.
+## Features
 
-## Stack Technique
+- **Advanced Transaction Mapper**: Interactive D3.js force-directed graph to visualize fund flows (Inputs -> TX -> Outputs).
+- **Full-Screen Analysis**: Immersive visualization mode for complex transaction audits.
+- **Bitcoin CLI Toolset**: Real-time generation of bitcoin-cli commands for every on-chain action.
+- **Universal Explorer**: Modular search system for addresses, blocks, and transactions.
+- **Lightning Network Insights**: Real-time stats and node rankings from the second layer.
+- **Modern Architecture**: Built with Vue 3, Vite, and a clean component-based structure using Vue Router.
 
-- **Framework** : [Vue 3](https://vuejs.org/) (Script Setup)
-- **Langage** : [TypeScript](https://www.typescriptlang.org/)
-- **Styling** : [Tailwind CSS](https://tailwindcss.com/)
-- **Visualisation** : [D3.js](https://d3js.org/)
-- **API Client** : [Axios](https://axios-http.com/)
-- **Icons** : [Lucide Vue Next](https://lucide.dev/)
+## Tech Stack
 
-## Installation et Démarrage
+- **Frontend**: Vue 3 (Composition API)
+- **Visuals**: D3.js for interactive graphs
+- **Styling**: Tailwind CSS 4.0 with Neo-brutalist design patterns
+- **Routing**: Vue Router 4
+- **Icons**: Lucide Vue Next
+- **API**: Mempool.space REST API
 
-### Pré-requis
+## Getting Started
 
-- [Node.js](https://nodejs.org/) (v18 ou supérieur)
-- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/)
+### Prerequisites
 
-### Étapes
+- Node.js (v18+)
+- npm / yarn
 
-1. **Cloner le repository** :
+### Installation
+
+1. Clone the repository:
    ```bash
-   git clone https://github.com/Block67/bitdev-mempool-workshop.git
-   cd bitdev-mempool-workshop
+   git clone https://github.com/Block67/mempool-workshop.git
+   cd mempool-workshop
    ```
 
-2. **Installer les dépendances** :
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-3. **Lancer le serveur de développement** :
+3. Start development server:
    ```bash
    npm run dev
    ```
 
-4. **Accéder à l'application** :
-   Ouvrez votre navigateur sur [http://localhost:5173](http://localhost:5173)
+4. Build for production:
+   ```bash
+   npm run build
+   ```
 
-## Documentation API
+## Project Structure
 
-Pour approfondir vos connaissances sur l'API utilisée dans ce workshop, consultez la documentation officielle :
-[Mempool.space API REST (Testnet/FR)](https://mempool.space/fr/testnet/docs/api/rest)
+```text
+src/
+├── components/
+│   ├── explorer/     # Modular API components (Search, Results, Cards)
+│   ├── layout/       # Global UI (Navbar, Footer)
+│   └── TransactionGraph.vue  # D3.js Logic
+├── views/            # Page-level components (Home, Explorer, Transaction)
+├── router/           # Navigation logic
+└── MempoolClient.ts  # Typed API wrapper
+```
 
-## Auteur
+## Deployment
 
-Créé par **[Block67](https://github.com/Block67)** dans le cadre des formations BitDev.
+The project is configured for automated deployment via GitHub Actions. Every push to the main branch triggers a build and deploys the latest version to GitHub Pages.
+
+Live demo: https://Block67.github.io/mempool-workshop/
+
+## Contributing
+
+Contributions are welcome! If you have ideas for new visualizations or tools for BitDev students, feel free to open a PR.
 
 ---
-*Ce projet est sous licence MIT.*
+
+Built by Block67
