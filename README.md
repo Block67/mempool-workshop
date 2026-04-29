@@ -65,6 +65,7 @@ src/
 └── MempoolClient.ts  # Typed API wrapper
 ```
 
+
 ## Deployment
 
 The project is configured for automated deployment via GitHub Actions. Every push to the main branch triggers a build and deploys the latest version to GitHub Pages.
