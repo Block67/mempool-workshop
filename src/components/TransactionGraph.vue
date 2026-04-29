@@ -40,7 +40,7 @@ interface Link extends d3.SimulationLinkDatum<Node> {
 
 const toggleFullscreen = () => {
   isFullscreen.value = !isFullscreen.value;
-  setTimeout(() => initGraph(), 50); // Re-init graph after resize
+  setTimeout(() => initGraph(), 350); // Re-init graph after resize
 };
 
 const copyToClipboard = (text: string) => {
@@ -64,7 +64,7 @@ const initGraph = () => {
   if (!svgRef.value || !containerRef.value) return;
 
   const width = containerRef.value.clientWidth;
-  const height = isFullscreen.value ? window.innerHeight - 100 : 600;
+  const height = containerRef.value.clientHeight;
 
   // Clear previous graph
   d3.select(svgRef.value).selectAll('*').remove();
@@ -130,34 +130,41 @@ const initGraph = () => {
   });
 
   const simulation = d3.forceSimulation<Node>(nodes)
-    .force('link', d3.forceLink<Node, Link>(links).id(d => d.id).distance(200))
-    .force('charge', d3.forceManyBody().strength(-2000))
+    .force('link', d3.forceLink<Node, Link>(links).id(d => d.id).distance(80))
+    .force('charge', d3.forceManyBody().strength(-500))
     .force('center', d3.forceCenter(width / 2, height / 2))
-    .force('collision', d3.forceCollide().radius(60));
+    .force('collision', d3.forceCollide().radius(30));
 
   // Links with arrows
-  svg.append('defs').append('marker')
-    .attr('id', 'arrowhead')
-    .attr('viewBox', '-0 -5 10 10')
-    .attr('refX', 40)
-    .attr('refY', 0)
-    .attr('orient', 'auto')
-    .attr('markerWidth', 6)
-    .attr('markerHeight', 6)
-    .attr('xoverflow', 'visible')
-    .append('svg:path')
-    .attr('d', 'M 0,-5 L 10 ,0 L 0,5')
-    .attr('fill', '#000')
-    .style('stroke', 'none');
+  const defs = svg.append('defs');
+  
+  const createMarker = (id: string, color: string) => {
+    defs.append('marker')
+      .attr('id', id)
+      .attr('viewBox', '-0 -5 10 10')
+      .attr('refX', 18)
+      .attr('refY', 0)
+      .attr('orient', 'auto')
+      .attr('markerWidth', 3)
+      .attr('markerHeight', 3)
+      .attr('xoverflow', 'visible')
+      .append('svg:path')
+      .attr('d', 'M 0,-5 L 10 ,0 L 0,5')
+      .attr('fill', color)
+      .style('stroke', 'none');
+  };
+
+  createMarker('arrowhead-red', '#ef4444');
+  createMarker('arrowhead-green', '#22c55e');
 
   const link = g.append('g')
     .selectAll('line')
     .data(links)
     .join('line')
-    .attr('stroke', '#000')
-    .attr('stroke-opacity', 0.4)
-    .attr('stroke-width', d => Math.log10(d.value + 1) * 2 + 1)
-    .attr('marker-end', 'url(#arrowhead)');
+    .attr('stroke', d => d.target === 'tx' ? '#ef4444' : '#22c55e')
+    .attr('stroke-opacity', 0.5)
+    .attr('stroke-width', d => Math.log10(d.value + 1) * 1 + 0.5)
+    .attr('marker-end', d => d.target === 'tx' ? 'url(#arrowhead-red)' : 'url(#arrowhead-green)');
 
   // Nodes
   const node = g.append('g')
@@ -175,33 +182,29 @@ const initGraph = () => {
       .on('end', dragended) as any);
 
   // Node Circles (Neo-brutalist style)
-  node.append('rect')
-    .attr('x', d => d.type === 'tx' ? -40 : -35)
-    .attr('y', d => d.type === 'tx' ? -40 : -35)
-    .attr('width', d => d.type === 'tx' ? 80 : 70)
-    .attr('height', d => d.type === 'tx' ? 80 : 70)
+  node.append('circle')
+    .attr('r', d => d.type === 'tx' ? 15 : 12)
     .attr('fill', d => {
       if (d.type === 'input') return '#ef4444'; 
       if (d.type === 'output') return '#22c55e';
       return '#ea580c';
     })
     .attr('stroke', '#000')
-    .attr('stroke-width', 4);
+    .attr('stroke-width', 2);
 
-  // Background rect for shadow effect
-  node.insert('rect', 'rect')
-    .attr('x', d => d.type === 'tx' ? -35 : -30)
-    .attr('y', d => d.type === 'tx' ? -35 : -30)
-    .attr('width', d => d.type === 'tx' ? 80 : 70)
-    .attr('height', d => d.type === 'tx' ? 80 : 70)
+  // Background circle for shadow effect
+  node.insert('circle', 'circle')
+    .attr('cx', d => d.type === 'tx' ? 3 : 2)
+    .attr('cy', d => d.type === 'tx' ? 3 : 2)
+    .attr('r', d => d.type === 'tx' ? 15 : 12)
     .attr('fill', '#000');
 
   // Node Labels
   node.append('text')
     .text(d => d.label)
     .attr('text-anchor', 'middle')
-    .attr('dy', 5)
-    .attr('font-size', '10px')
+    .attr('dy', 3)
+    .attr('font-size', '6px')
     .attr('font-weight', '900')
     .attr('fill', '#fff')
     .attr('class', 'uppercase pointer-events-none');
@@ -263,8 +266,8 @@ onUnmounted(() => {
   <div 
     ref="containerRef" 
     :class="[
-      'bg-white border-4 border-black neo-shadow-lg relative overflow-hidden transition-all duration-300',
-      isFullscreen ? 'fixed inset-0 z-[100] m-4' : 'w-full min-h-[600px]'
+      'bg-white relative overflow-hidden transition-all duration-300',
+      isFullscreen ? 'fixed inset-0 z-[100]' : 'w-full min-h-[600px] border-4 border-black neo-shadow-lg'
     ]"
   >
     <!-- Graph Header / Controls -->
@@ -276,16 +279,16 @@ onUnmounted(() => {
         </div>
         <div class="hidden sm:flex gap-4">
           <div class="flex items-center gap-2">
-            <div class="w-3 h-3 bg-red-500 border-2 border-black"></div>
-            <span class="text-[10px] font-bold uppercase">Inputs</span>
+            <div class="w-2 h-2 bg-red-500 border border-black rounded-full"></div>
+            <span class="text-[9px] font-bold uppercase">Inputs</span>
           </div>
           <div class="flex items-center gap-2">
-            <div class="w-3 h-3 bg-orange-600 border-2 border-black"></div>
-            <span class="text-[10px] font-bold uppercase">Transaction</span>
+            <div class="w-2 h-2 bg-orange-600 border border-black rounded-full"></div>
+            <span class="text-[9px] font-bold uppercase">Transaction</span>
           </div>
           <div class="flex items-center gap-2">
-            <div class="w-3 h-3 bg-green-500 border-2 border-black"></div>
-            <span class="text-[10px] font-bold uppercase">Outputs</span>
+            <div class="w-2 h-2 bg-green-500 border border-black rounded-full"></div>
+            <span class="text-[9px] font-bold uppercase">Outputs</span>
           </div>
         </div>
       </div>
@@ -311,7 +314,7 @@ onUnmounted(() => {
           <div class="space-y-1">
             <span class="text-[10px] font-black uppercase text-zinc-400">Type</span>
             <div class="flex items-center gap-2">
-              <div :class="['w-4 h-4 border-2 border-black', 
+              <div :class="['w-3 h-3 border border-black rounded-full', 
                 selectedNode.type === 'input' ? 'bg-red-500' : 
                 selectedNode.type === 'output' ? 'bg-green-500' : 'bg-orange-600'
               ]"></div>
@@ -408,11 +411,11 @@ svg {
   transform: translateX(100%);
 }
 
-rect {
+circle {
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-g:hover rect:first-child {
+g:hover circle:first-child {
   filter: brightness(1.1);
   transform: scale(1.05);
 }
