@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.neo-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+.neo-shadow-lg {
+  box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+}
+
+.neo-shadow-xl {
+  box-shadow: 12px 12px 0px 0px rgba(0,0,0,1);
+}
+
+.neo-shadow-orange {
+  box-shadow: 4px 4px 0px 0px #ea580c;
+}
+
+.active-neo:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
